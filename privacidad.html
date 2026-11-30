@@ -19,14 +19,14 @@
 <main class="wrap">
 <article class="doc">
   <h1>Política de privacidad</h1>
-  <p class="date">Última actualización: 22 de noviembre de 2026</p>
+  <p class="date">Última actualización: 30 de noviembre de 2026</p>
 
   <div class="summary">
     <strong>En resumen</strong>
     <ul>
       <li>Temvra no tiene cuentas ni servidores propios: lo que guardas en la app se queda en tu dispositivo.</li>
-      <li>No hay anuncios, ni estadísticas, ni rastreo. No vendemos ni compartimos datos con nadie.</li>
-      <li>Solo se conecta a internet para las funciones que tú actives, como sincronizar con tu propio GitHub o consultar los días festivos.</li>
+      <li>No hay anuncios ni herramientas de estadísticas o de seguimiento, y no vendemos ni compartimos datos con nadie. La única excepción es el lector de códigos QR, que es de Google y le envía datos técnicos de diagnóstico (lo explicamos en el apartado 3).</li>
+      <li>Solo se conecta a internet o a otros dispositivos para las funciones que tú actives, como sincronizar con tu propio GitHub, enlazar tus dispositivos, enviar algo por NFC, conectar un asistente de IA o consultar los días festivos.</li>
     </ul>
   </div>
 
@@ -48,6 +48,10 @@
       <tr><td>Calendarios suscritos</td><td>Si añades la dirección de un calendario (.ics), la app lo descarga desde esa dirección.</td></tr>
       <tr><td>Dictado por voz</td><td>En la app de Android, el micrófono de la Captura rápida usa el reconocimiento de voz del propio móvil. Temvra no graba ni recibe el audio: solo recibe el texto reconocido, que se guarda en tu dispositivo como el resto de tus datos. Si el idioma está descargado en el móvil, el reconocimiento se hace sin conexión; si no, el servicio de voz del sistema (normalmente el de Google) puede enviar el audio a sus servidores para pasarlo a texto, según sus propias condiciones. La app de PC no tiene dictado propio.</td></tr>
       <tr><td>Compartir</td><td>Cuando compartes una nota, un evento o un tiempo, el contenido va dentro del archivo o del enlace que envías por la app que elijas (WhatsApp, correo…). En los enlaces de Temvra el contenido va después del símbolo «#», una parte que el navegador no envía a ningún servidor.</td></tr>
+      <tr><td>Enlazar dispositivos</td><td>Si enlazas otro dispositivo tuyo, tus notas, carpetas, adjuntos y tu agenda van <strong>directamente de un dispositivo al otro</strong>, por tu red local o por la Wi-Fi propia del móvil (una red temporal y sin internet que Android crea solo para enlazar), cifrados (AES-GCM). No pasan por ningún servidor. Un dispositivo nuevo solo queda enlazado si aceptas el mismo código en los dos. Para encontrarse, los dispositivos se intercambian sin cifrar su nombre, un identificador, una clave pública, sus direcciones en la red y el puerto. Mientras la hoja de enlazar está abierta, el móvil se anuncia por Bluetooth y en la red local, y cualquier dispositivo cercano puede leer esos datos por Bluetooth. La contraseña de la Wi-Fi propia del móvil nunca va por Bluetooth: solo se pasa con el código QR o al acercar los móviles con NFC. Al acercar dos móviles con NFC, se pasa el enlace para emparejarlos. Con dispositivos ya enlazados y la app abierta, la app los busca en tu red por su identificador.</td></tr>
+      <tr><td>Enviar por NFC</td><td>Si acercas tu móvil a otro que tenga Temvra para enviarle una nota o un archivo, el otro móvil recibe por NFC, sin cifrar, el nombre de tu dispositivo, el nombre y el tamaño de lo que envías, tus direcciones en la red y el puerto, una clave de un solo uso que caduca a los dos minutos y, si has activado la Wi-Fi propia del móvil, su nombre y su contraseña. Después, el contenido va directamente de un móvil al otro por la red, cifrado (AES-GCM) con esa clave, sin pasar por ningún servidor. El otro móvil puede ser de otra persona: solo recibe lo que tú eliges enviar.</td></tr>
+      <tr><td>Lector de códigos QR</td><td>Para leer el código QR de «Enlazar dispositivos», la app usa el lector de códigos de Google Play services (ML Kit): la cámara la abre Google Play services, no Temvra, las imágenes se procesan en el móvil y Temvra solo recibe el texto del código. Según Google, el lector le envía, cifrados (HTTPS), datos técnicos para diagnóstico y estadísticas de uso: información del dispositivo (fabricante, modelo y versión del sistema) y de la app (nombre del paquete y versión), un identificador del dispositivo y otro de la instalación, el rendimiento, la configuración del lector, los tipos de evento y los códigos de error. Google indica que no los cede a terceros. Se aplican la <a href="https://policies.google.com/privacy?hl=es">política de privacidad de Google</a> y su <a href="https://developers.google.com/ml-kit/android-data-disclosure">información sobre los datos de ML Kit</a>.</td></tr>
+      <tr><td>Asistentes de IA</td><td>En Ajustes › Asistentes de IA puedes guardar en Temvra lo que compartas desde un asistente (ChatGPT, Claude, Gemini…): el texto se guarda como nota en tu dispositivo y, de la app desde la que lo compartes, solo se mira el nombre, para elegir la carpeta. Si conectas un asistente a tu repositorio de GitHub, con el conector de GitHub del propio asistente o con un conector propio que montas en tu cuenta de Cloudflare, el asistente lee y escribe en tu repositorio según sus propias condiciones, sin pasar por Kelestra. La app guarda en tu repositorio el archivo <code>.temvra-asistente.json</code> con las carpetas en las que dejas escribir al asistente, y el botón «Comprobar» se conecta a la dirección de tu conector, que lleva dentro tu clave secreta.</td></tr>
       <tr><td>Actualizaciones</td><td>La versión que se descarga fuera de Google Play consulta GitHub para saber si hay una versión nueva y, si la hay, la descarga desde allí. No envía tus datos. La versión de Google Play se actualiza desde Google Play.</td></tr>
       <tr><td>Enlaces externos</td><td>Abrir una ubicación en Google Maps, una videollamada, un chat de WhatsApp, o las páginas web y los atajos de otras apps que pongas en el widget «Atajos», lleva a esas apps o webs, que tienen sus propias políticas.</td></tr>
     </tbody>
@@ -63,18 +67,20 @@
     <li><strong>Iniciar al encender el móvil:</strong> para volver a programar tus alarmas después de reiniciar.</li>
     <li><strong>Vibración y ajustes de audio:</strong> para vibrar y bajar el volumen de otra música mientras suena un aviso.</li>
     <li><strong>Internet:</strong> solo para las funciones opcionales del apartado anterior.</li>
-    <li><strong>Acceso a datos de uso</strong> (Enfoque, si lo activas): para saber cuánto tiempo pasas en cada app y aplicar los límites que pones a las apps que te distraen.</li>
-    <li><strong>Servicio de accesibilidad</strong> (Enfoque, si lo activas): solo para saber qué app pasa a primer plano y tapar con una pantalla de aviso las apps que has elegido cuando se acaba su tiempo. No lee el contenido de la pantalla ni lo que escribes.</li>
+    <li><strong>Acceso a datos de uso</strong> (Enfoque, si lo activas; solo en la versión que se descarga fuera de Google Play): para saber cuánto tiempo pasas en cada app y aplicar los límites que pones a las apps que te distraen.</li>
+    <li><strong>Servicio de accesibilidad</strong> (Enfoque, si lo activas; solo en la versión que se descarga fuera de Google Play): solo para saber qué app pasa a primer plano y tapar con una pantalla de aviso las apps que has elegido cuando se acaba su tiempo. No lee el contenido de la pantalla ni lo que escribes.</li>
+    <li><strong>Dispositivos cercanos, Bluetooth, Wi-Fi y NFC</strong> («Enlazar dispositivos», si lo usas): para encontrar tus otros dispositivos y conectarte con ellos por tu red local, por la Wi-Fi propia del móvil, por Bluetooth o acercándolos con NFC.</li>
+    <li><strong>Ubicación</strong> (solo en Android 12 o anterior, y solo para «Enlazar dispositivos»): esas versiones de Android la exigen para buscar redes Wi-Fi y dispositivos Bluetooth. La app no lee ni guarda tu ubicación.</li>
     <li><strong>Lista de apps del móvil</strong> (Enfoque y el widget «Atajos»): para que elijas qué apps te distraen o qué apps y atajos quieres tener a mano.</li>
     <li><strong>Instalar actualizaciones y excluir de la optimización de batería</strong> (solo la versión que se descarga fuera de Google Play): para instalar las versiones nuevas, que Android te pide confirmar cada vez, y para que las alarmas no se retrasen.</li>
   </ul>
   <p>Lo que Enfoque sabe gracias a estos permisos (qué apps usas y durante cuánto tiempo) se procesa y se guarda solo en tu dispositivo: no sale de él, no se comparte con nadie y no se sincroniza con GitHub. Puedes retirar estos permisos cuando quieras desde los ajustes de Android.</p>
-  <p>La app no accede a tu ubicación, a tus contactos, a tu cámara ni a tu micrófono (el dictado lo hace el reconocimiento de voz del sistema). Las imágenes y los archivos solo los ve cuando tú los eliges para adjuntarlos.</p>
+  <p>La app no lee tu ubicación ni accede a tus contactos, a tu cámara ni a tu micrófono (el lector de QR lo abre Google Play services y el dictado lo hace el reconocimiento de voz del sistema). Las imágenes y los archivos solo los ve cuando tú los eliges para adjuntarlos.</p>
 
   <h2>5. Lo que no hacemos</h2>
   <ul>
     <li>No mostramos anuncios.</li>
-    <li>No usamos herramientas de estadísticas, de seguimiento ni de publicidad.</li>
+    <li>No usamos herramientas de estadísticas, de seguimiento ni de publicidad. (El lector de QR de Google Play services envía a Google datos técnicos de diagnóstico y de uso: ver el apartado 3.)</li>
     <li>No creamos perfiles, no vendemos datos y no los cedemos a terceros.</li>
   </ul>
 
@@ -85,7 +91,7 @@
   <p>Como Kelestra no guarda tus datos en sus servidores, no hay datos tuyos que consultar, corregir o borrar por nuestra parte: puedes hacerlo directamente en la app. Si tienes cualquier duda o petición, escríbenos a <a href="mailto:hola@temvra.es">hola@temvra.es</a>. También puedes reclamar ante la Agencia Española de Protección de Datos (<a href="https://www.aepd.es">aepd.es</a>).</p>
 
   <h2>8. Menores</h2>
-  <p>Temvra es una app de uso general y no recoge datos personales de nadie, tampoco de menores.</p>
+  <p>Temvra es una app de uso general y Kelestra no recoge datos personales de nadie, tampoco de menores.</p>
 
   <h2>9. Esta web</h2>
   <p>Esta web no usa cookies propias, ni estadísticas, ni publicidad. Se sirve a través de Cloudflare (temvra.es) y de GitHub Pages (temvra.github.io), que pueden registrar datos técnicos de las visitas, como la dirección IP, por motivos de seguridad. Cloudflare puede usar alguna cookie técnica de seguridad, por ejemplo si tiene que comprobar que una visita no es un robot.</p>
