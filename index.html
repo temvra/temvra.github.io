@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Temvra: tu tiempo, en bloques</title>
-<meta name="description" content="Temporizadores, agenda, bloques de trabajo, Enfoque y notas en una sola app. Sin cuentas, sin anuncios y con tus datos en tu móvil.">
+<meta name="description" content="Temporizadores, circuitos, agenda por bloques, Enfoque y notas en una sola app. Sin cuentas, sin anuncios y con tus datos en tu móvil.">
 <link rel="canonical" href="https://temvra.es/">
-<meta name="theme-color" content="#09080f">
+<meta name="theme-color" content="#0B0B0D">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Temvra: tu tiempo, en bloques">
-<meta property="og:description" content="Temporizadores, agenda, bloques de trabajo, Enfoque y notas en una sola app.">
+<meta property="og:description" content="Temporizadores, circuitos, agenda por bloques, Enfoque y notas en una sola app.">
 <meta property="og:image" content="https://temvra.es/img/temvra-1024x500.png">
 <meta property="og:url" content="https://temvra.es/">
 <meta property="og:site_name" content="Temvra">
@@ -25,7 +25,7 @@
       "url": "https://temvra.es/",
       "name": "Temvra",
       "alternateName": ["Temvra app", "temvra.es"],
-      "description": "Web de Temvra, la app gratuita de productividad de Kelestra: temporizadores, agenda, bloques de trabajo, Enfoque y notas en una sola app, sin cuentas y sin anuncios.",
+      "description": "Web de Temvra, la app gratuita de productividad de Kelestra: temporizadores, circuitos, agenda por bloques, Enfoque y notas en una sola app, sin cuentas y sin anuncios.",
       "inLanguage": "es",
       "publisher": {"@id": "https://kelestra-studio.github.io/#kelestra"}
     },
@@ -39,207 +39,143 @@
   ]
 }
 </script>
-<link rel="preload" href="fonts/roboto.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="fonts/roboto-flex.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body class="inicio">
-<header class="wrap top">
-  <a class="brand" href="./"><img src="icon.png" alt="" width="34" height="34">Temvra</a>
-  <nav aria-label="Principal"><a class="opt" href="#funciones">Funciones</a><a class="opt" href="#preguntas">Preguntas</a><a href="/soporte">Soporte</a></nav>
-  <a class="btn pri peq" href="#probar">Quiero probarla</a>
+<a class="salta" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="wrap">
+    <a class="marca cartel" href="./"><img src="img/icono.webp" alt="" width="30" height="30">Temvra</a>
+    <nav aria-label="Principal"><a class="opt" href="#funciones">Funciones</a><a class="opt" href="#dentro">Por dentro</a><a class="opt" href="#estilos">Estilos</a><a class="opt" href="#preguntas">Preguntas</a></nav>
+    <a class="cta" href="#probar">Pruébala</a>
+  </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap centro">
-      <span class="seda seda-hero" aria-hidden="true"></span>
-      <p class="chip"><i></i>Muy pronto en Google Play</p>
-      <h1>Tu tiempo,<br>en bloques.</h1>
-      <p class="lead">Temporizadores, agenda, bloques de trabajo y notas en una sola app. Sin cuentas, sin anuncios y con tus datos en tu móvil.</p>
-      <div class="ctas"><a class="btn pri" href="#probar">Quiero probarla</a><a class="btn" href="#funciones">Ver funciones</a></div>
-      <p class="estado"><i></i>Gratis y en 10 idiomas</p>
+<main id="contenido">
+  <section class="arriba sobre-fondo" aria-labelledby="titulo">
+    <div class="wrap">
+      <p class="eti"><i></i>Muy pronto en Google Play</p>
+      <h1 id="titulo">Tu tiempo<span class="p">,</span><br>en bloques<span class="p">.</span></h1>
     </div>
+  </section>
 
-    <div class="wrap escaparate">
-      <div class="vista" data-i="0" style="--ry:.5344;--ry-m:.3694">
-        <span class="rayo" aria-hidden="true"></span>
-        <div class="ventana">
-          <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>Temvra</span></div>
-          <div class="pantallas" id="pantallas">
-            <picture class="on"><source media="(max-width:719px)" srcset="img/semana-movil.webp" width="412" height="892"><img src="img/pc-semana.webp" width="1600" height="800" alt="La semana en Temvra: bloques de trabajo de lunes a viernes, el proyecto por la tarde y el rayo de la hora a las 11:20."></picture>
-            <picture><source media="(max-width:719px)" srcset="img/mes.webp" width="412" height="892"><img src="img/pc-mes.webp" width="1600" height="800" loading="lazy" alt="El mes de noviembre con los eventos de cada día y los festivos."></picture>
-            <picture><source media="(max-width:719px)" srcset="img/enfoque.webp" width="412" height="892"><img src="img/pc-enfoque.webp" width="1600" height="800" loading="lazy" alt="Estadísticas de Enfoque: sesiones del mes, progreso de la semana y la mejor hora."></picture>
-            <picture><source media="(max-width:719px)" srcset="img/notas.webp" width="412" height="892"><img src="img/pc-notas.webp" width="1600" height="800" loading="lazy" alt="Una nota de Temvra con su lista, sus etiquetas y las notas que enlazan con ella."></picture>
-          </div>
+  <div class="ahora" id="ahora" aria-hidden="true"><span class="hora-ahora">16:48</span><b></b></div>
+
+  <section id="funciones" class="debajo morado" aria-label="Lo que trae Temvra">
+    <div class="wrap">
+      <div>
+        <p class="lead">Temporizadores, circuitos, agenda por bloques y notas en una sola app. Sin cuentas, sin anuncios y con tus datos en tu móvil.</p>
+        <div class="ctas"><a class="b" href="#probar">Quiero probarla</a><a class="b o" href="#dentro">Verla por dentro</a></div>
+        <ul class="datos"><li>Gratis</li><li>10 idiomas</li><li>Sin conexión</li></ul>
+        <div class="lista">
+          <h2>Hoy · lo que trae</h2>
+          <ol>
+            <li><a href="#dentro" data-ir="0"><span class="e" aria-hidden="true">⏱️</span><div><h3>Circuito primero</h3><p>Tiempo, más simple: el circuito, el temporizador, Enfoque y las alarmas a un toque.</p></div><em aria-hidden="true">01</em></a></li>
+            <li><a href="#dentro" data-ir="1"><span class="e" aria-hidden="true">🗓️</span><div><h3>La línea del ahora</h3><p>Tu día por bloques, con la línea roja que marca dónde estás.</p></div><em aria-hidden="true">02</em></a></li>
+            <li><a href="#dentro" data-ir="2"><span class="e" aria-hidden="true">📝</span><div><h3>Notas enlazadas</h3><p>Notas en Markdown, en carpetas y enlazadas entre sí, con su vista de grafo.</p></div><em aria-hidden="true">03</em></a></li>
+            <li><a href="#widgets"><span class="e" aria-hidden="true">🧩</span><div><h3>Widgets</h3><p>El temporizador, tus alarmas, el mes y tus notas en la pantalla de inicio.</p></div><em aria-hidden="true">04</em></a></li>
+            <li><a href="#estilos"><span class="e" aria-hidden="true">🎨</span><div><h3>Siete estilos</h3><p>Elige cómo se ve: Póster, Papel, Expresivo, Cristal, Metro, Instrumento o Riso.</p></div><em aria-hidden="true">05</em></a></li>
+          </ol>
         </div>
       </div>
-      <div class="pestanas" role="tablist" aria-label="Pantallas de Temvra">
-        <button type="button" role="tab" aria-controls="pantallas" aria-selected="true">Semana</button>
-        <button type="button" role="tab" aria-controls="pantallas" aria-selected="false" tabindex="-1">Mes</button>
-        <button type="button" role="tab" aria-controls="pantallas" aria-selected="false" tabindex="-1">Enfoque</button>
-        <button type="button" role="tab" aria-controls="pantallas" aria-selected="false" tabindex="-1">Notas</button>
-      </div>
+      <a class="tel movil" href="#dentro" aria-label="Ver más pantallas de Temvra">
+        <picture><source media="(prefers-color-scheme: light)" srcset="img/movil-circuito-claro.webp" width="680" height="1510"><img src="img/movil-circuito-oscuro.webp" width="680" height="1510" alt="Circuito en Temvra, estilo Póster: «Estudiar» hasta las 17:30, quedan 42:00, la línea del día y lo que queda: Gimnasio a las 18:00, Leer a las 20:00 y Proyecto zeta a las 21:15."></picture>
+      </a>
     </div>
   </section>
 
-  <section id="funciones" class="pilares">
+  <section id="dentro" class="seccion sobre-fondo" aria-labelledby="t-dentro">
     <div class="wrap">
-      <h2>Planifica, concéntrate, apunta</h2>
-      <p class="sub">Lo que haces cada día, en la misma app y con el mismo diseño.</p>
-      <div class="trio">
-        <article class="pilar" style="--g1:#b3a7ff;--g2:#5b4df0">
-          <div class="pantalla"><img src="img/dia.webp" width="412" height="892" loading="lazy" alt="El día de hoy en Temvra: un bloque de trabajo de 9:00 a 13:00, la comida con Laura y el proyecto de la tarde."><p class="aviso">Hoy: 3 bloques y 2 eventos</p></div>
-          <h3>Planifica</h3>
-          <p>Agenda de día, semana, mes y año, con bloques de trabajo y el rayo de la hora.</p>
-        </article>
-        <article class="pilar" style="--g1:#ffab9a;--g2:#ef4b67">
-          <div class="pantalla"><img src="img/enfoque.webp" width="412" height="892" loading="lazy" alt="Estadísticas de Enfoque: 21 sesiones este mes, la mejor hora, la duración media y la racha."><p class="aviso">Racha de 2 días</p></div>
-          <h3>Concéntrate</h3>
-          <p>Sesiones de Enfoque con cuenta atrás, avisos al empezar y al terminar, y tus estadísticas.</p>
-        </article>
-        <article class="pilar" style="--g1:#7fdbe6;--g2:#4f7dff">
-          <div class="pantalla"><img src="img/notas.webp" width="412" height="892" loading="lazy" alt="Una nota de Temvra con una lista, etiquetas y las notas que enlazan con ella."><p class="aviso">2 notas enlazan aquí</p></div>
-          <h3>Apunta</h3>
-          <p>Notas en Markdown enlazadas entre sí, que puedes guardar como archivos .md compatibles con Obsidian.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="detalles">
-    <div class="wrap">
-      <h2>Hecha para el día a día</h2>
-      <p class="sub">Los detalles que te ahorran abrir otras cinco apps.</p>
-      <div class="bento">
-        <article class="celda ancha">
-          <div class="demo dia-vivo" aria-hidden="true">
-            <ol class="horas"><li>10:00</li><li>11:00</li><li>12:00</li><li>13:00</li></ol>
-            <div class="bl bl1"><b>Proyecto</b><span>2 h</span></div>
-            <div class="bl bl2"><b>Gimnasio</b><span>1 h</span></div>
-            <div class="ahora"><span class="hora-ahora">11:20</span></div>
+      <h2 id="t-dentro" class="grande">Por dentro<span class="p">.</span></h2>
+      <p class="sub">Así se ve Temvra en el móvil y en el ordenador, con su estilo Póster.</p>
+      <div class="escaparate">
+        <div>
+          <div class="pestanas" role="tablist" aria-label="Pantallas de Temvra">
+            <button type="button" role="tab" id="p0" aria-controls="escena" aria-selected="true">Tiempo</button>
+            <button type="button" role="tab" id="p1" aria-controls="escena" aria-selected="false" tabindex="-1">Agenda</button>
+            <button type="button" role="tab" id="p2" aria-controls="escena" aria-selected="false" tabindex="-1">Notas</button>
+            <button type="button" role="tab" id="p3" aria-controls="escena" aria-selected="false" tabindex="-1">Grafo</button>
+            <button type="button" role="tab" id="p4" aria-controls="escena" aria-selected="false" tabindex="-1">En el PC</button>
           </div>
-          <div class="pie-celda">
-            <h3>El rayo de la hora</h3>
-            <p>Una línea de luz marca el momento exacto en el que estás. Aquí, ahora, son las <b class="hora-ahora">11:20</b>.</p>
+          <div class="textos" aria-live="polite">
+            <div><h3>Tiempo, más simple</h3><p>Circuito, temporizador, Enfoque y alarmas en cuatro pestañas. El temporizador en bucle cuenta las vueltas y lo que queda de cada una.</p></div>
+            <div hidden><h3>La agenda por bloques</h3><p>Día, semana, mes y año. La línea del ahora cruza la semana a la hora en la que estás.</p></div>
+            <div hidden><h3>Tus notas, en carpetas</h3><p>Cada nota, PDF, imagen o lienzo con su icono, y la bóveda abierta con sus iniciales.</p></div>
+            <div hidden><h3>La vista de grafo</h3><p>Las notas enlazadas se colocan solas, como un mapa. Las que aún no existen salen en gris.</p></div>
+            <div hidden><h3>También en el PC</h3><p>La misma app en una pantalla grande, con toda la semana a la vista.</p></div>
           </div>
-        </article>
-        <article class="celda">
-          <div class="demo widget" aria-hidden="true">
-            <p class="reloj"><b class="w-hora">11:20</b><small class="w-seg">38</small></p>
-            <p class="w-fecha">Lun, 16 nov</p>
-            <p class="w-prox"><span>Cena con Marta</span><b class="w-cuenta">1:39:22</b></p>
-          </div>
-          <div class="pie-celda">
-            <h3>Widget «Ahora»</h3>
-            <p>La hora con segundos y la cuenta atrás de tus próximos eventos, en la pantalla de inicio.</p>
-          </div>
-        </article>
-        <article class="celda">
-          <div class="demo circuito" aria-hidden="true">
-            <div class="aro"><b class="c-seg">0:45</b><small>Sentadillas</small></div>
-            <p class="c-sig">Después: descanso de 15 s</p>
-          </div>
-          <div class="pie-celda">
-            <h3>Circuitos con voz</h3>
-            <p>Intervalos de ejercicio con avisos por voz, para entrenar sin mirar el móvil.</p>
-          </div>
-        </article>
-        <article class="celda">
-          <div class="demo barras" aria-hidden="true">
-            <p class="b-tit">Esta semana</p>
-            <ul>
-              <li style="--c:#5b8def;--v:100%"><span>Trabajo</span><b>20 h</b></li>
-              <li style="--c:#8b7cff;--v:30%"><span>Proyecto Temvra</span><b>6 h</b></li>
-              <li style="--c:#f29d38;--v:20%"><span>Deporte</span><b>4 h</b></li>
-              <li style="--c:#2bb3a3;--v:10%"><span>Estudio</span><b>2 h</b></li>
-            </ul>
-          </div>
-          <div class="pie-celda">
-            <h3>Bloques de trabajo</h3>
-            <p>Reparte la jornada en bloques y mira cuánto dedicas a cada cosa.</p>
-          </div>
-        </article>
-        <article class="celda">
-          <div class="demo festivos" aria-hidden="true">
-            <p class="f-mes">Diciembre</p>
-            <ol class="f-dias"><li class="f-cab">L</li><li class="f-cab">M</li><li class="f-cab">X</li><li class="f-cab">J</li><li class="f-cab">V</li><li class="f-cab">S</li><li class="f-cab">D</li><li></li><li>1</li><li>2</li><li>3</li><li>4</li><li>5</li><li class="fest" title="Día de la Constitución">6</li><li>7</li><li class="fest" title="Inmaculada Concepción">8</li><li>9</li><li>10</li><li>11</li><li>12</li><li>13</li><li>14</li><li>15</li><li>16</li><li>17</li><li>18</li><li>19</li><li>20</li><li>21</li><li>22</li><li>23</li><li>24</li><li class="fest" title="Navidad">25</li><li>26</li><li>27</li><li>28</li><li>29</li><li>30</li><li>31</li></ol>
-            <p class="f-ics">+ Calendario .ics</p>
-          </div>
-          <div class="pie-celda">
-            <h3>Festivos y calendarios</h3>
-            <p>Los festivos de tu país y los calendarios a los que te suscribas.</p>
-          </div>
-        </article>
-        <article class="celda ancha sync-celda">
-          <div class="demo sync" aria-hidden="true">
-            <span class="disp"><svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg>Móvil</span>
-            <span class="cable"></span>
-            <span class="disp repo"><svg viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/></svg>Tu repositorio de GitHub</span>
-            <span class="cable"></span>
-            <span class="disp"><svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="16" rx="2.5"/><path d="M11 17h2"/></svg>Tableta</span>
-          </div>
-          <div class="pie-celda">
-            <h3>Contigo en todos tus dispositivos</h3>
-            <p>Funciona siempre sin conexión. Y si quieres, sincroniza notas, agenda y tiempos con tu propio repositorio de GitHub.</p>
-          </div>
-        </article>
-        <article class="celda gusto">
-          <div class="demo gusto-demo" aria-hidden="false">
-            <div class="g-dia" aria-hidden="true"><span class="g-h">11:00</span><div class="g-bl"><b>Trabajo</b><span>09:00–13:00</span></div><span class="g-h g-h2">12:00</span><div class="g-rayo"></div></div>
-            <div class="g-colores" role="group" aria-label="Color del rayo">
-              <button type="button" aria-pressed="true" aria-label="Rojo" style="--s:#ff4d6a"></button>
-              <button type="button" aria-pressed="false" aria-label="Violeta" style="--s:#8b7cff"></button>
-              <button type="button" aria-pressed="false" aria-label="Turquesa" style="--s:#2db4c8"></button>
-              <button type="button" aria-pressed="false" aria-label="Ámbar" style="--s:#f2b33d"></button>
-              <button type="button" aria-pressed="false" aria-label="Verde" style="--s:#3ddc84"></button>
-            </div>
-          </div>
-          <div class="pie-celda">
-            <h3>A tu gusto</h3>
-            <p>Modo claro y oscuro, el color de la app y el del rayo. Prueba a cambiarlo aquí.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="privacidad">
-    <div class="wrap">
-      <div class="panel datos">
-        <div class="panel-txt">
-          <h2>Tus datos son tuyos</h2>
-          <p>Temvra no tiene servidores que guarden lo que escribes. Todo se queda en tu dispositivo, salvo que tú decidas sincronizarlo con tu propio repositorio de GitHub.</p>
-          <p class="ok"><i></i>Sin cuentas, sin anuncios y sin rastreo</p>
-          <p class="enlaces"><a href="/privacidad">Política de privacidad</a><a href="/borrar-datos">Cómo borrar tus datos</a></p>
         </div>
-        <div class="cinta" aria-hidden="true">
-          <div class="fila"><span>Sin cuentas</span><span>Sin anuncios</span><span>Sin rastreo</span><span>Funciona sin conexión</span><span>Tu propio GitHub</span><span class="d">Sin cuentas</span><span class="d">Sin anuncios</span><span class="d">Sin rastreo</span><span class="d">Funciona sin conexión</span><span class="d">Tu propio GitHub</span></div>
-          <div class="fila inv"><span>Archivos .md</span><span>Calendarios .ics</span><span>Copias donde tú quieras</span><span>10 idiomas</span><span class="d">Archivos .md</span><span class="d">Calendarios .ics</span><span class="d">Copias donde tú quieras</span><span class="d">10 idiomas</span></div>
+        <div class="escena" id="escena" role="tabpanel" aria-labelledby="p0" data-rayo>
+          <figure class="on" style="--f:.3169"><span class="rayo" aria-hidden="true"></span><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/movil-tiempo-claro.webp" width="640" height="1421"><img src="img/movil-tiempo-oscuro.webp" width="640" height="1421" loading="lazy" alt="El temporizador de Temvra en marcha: Series, vuelta 2, quedan 3:42, con el botón de pausa y tus temporizadores guardados."></picture></span></figure>
+          <figure style="--f:.4836"><span class="rayo" aria-hidden="true"></span><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/movil-agenda-claro.webp" width="640" height="1421"><img src="img/movil-agenda-oscuro.webp" width="640" height="1421" loading="lazy" alt="La semana del 7 al 13 de diciembre en la agenda, con bloques de comida, estudio, gimnasio y lectura, y la línea del ahora a las 16:48."></picture></span></figure>
+          <figure><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/movil-notas-claro.webp" width="640" height="1421"><img src="img/movil-notas-oscuro.webp" width="640" height="1421" loading="lazy" alt="El explorador de Notas: carpetas Casa, Diario, Proyecto y Trabajo, notas, un PDF, una imagen y un lienzo, cada uno con su icono."></picture></span></figure>
+          <figure><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/movil-grafo-claro.webp" width="640" height="1421"><img src="img/movil-grafo-oscuro.webp" width="640" height="1421" loading="lazy" alt="La vista de grafo de Notas: diez notas enlazadas, como Inicio, Ideas, Recetas y Viaje a Lisboa, y una que aún no existe en gris."></picture></span></figure>
+          <figure class="pc" style="--f:.5183"><span class="rayo" aria-hidden="true"></span><span class="ventana"><picture><source media="(prefers-color-scheme: light)" srcset="img/pc-agenda-claro.webp" width="1640" height="1093"><img src="img/pc-agenda-oscuro.webp" width="1640" height="1093" loading="lazy" alt="La semana en la app de Temvra para el PC, con los siete días a la vista y la línea del ahora a las 16:48."></picture></span></figure>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="kelestra" class="autor-sec">
+  <section id="widgets" class="seccion morado widgets" aria-labelledby="t-widgets">
     <div class="wrap">
-      <div class="panel autor">
-        <div class="ficha" aria-hidden="true"><img src="icon.png" alt="" width="88" height="88"><b>Temvra</b><span>de Kelestra</span></div>
-        <div class="autor-txt">
-          <h2>Detrás de Temvra</h2>
-          <p>Temvra la hace Kelestra, un estudio pequeño de España. Sin cuentas que crear, sin anuncios y sin servidores que guarden lo que escribes.</p>
-          <dl class="cifras"><div><dt>Precio</dt><dd>Gratis</dd></div><div><dt>Idiomas</dt><dd>10</dd></div><div><dt>Anuncios</dt><dd>Ninguno</dd></div></dl>
-        </div>
+      <h2 id="t-widgets" class="grande">En tu pantalla de inicio<span aria-hidden="true">.</span></h2>
+      <p class="sub">Widgets con el estilo de la app: el temporizador con su vuelta, tus alarmas, el mes con tus eventos y tus notas, siempre a mano.</p>
+      <picture><source media="(max-width: 640px) and (prefers-color-scheme: light)" srcset="img/widgets-movil-claro.webp" width="900" height="1565"><source media="(max-width: 640px)" srcset="img/widgets-movil-oscuro.webp" width="900" height="1565"><source media="(prefers-color-scheme: light)" srcset="img/widgets-claro.webp" width="2000" height="491"><img src="img/widgets-oscuro.webp" width="2000" height="491" loading="lazy" alt="Cuatro widgets de Temvra en estilo Póster: el temporizador con la vuelta 2 y 3:42, las alarmas de las 7:30 y las 9:15, el mes de diciembre con sus eventos y la lista de notas."></picture>
+    </div>
+  </section>
+
+  <section id="estilos" class="seccion sobre-fondo" aria-labelledby="t-estilos">
+    <div class="wrap">
+      <h2 id="t-estilos" class="grande">Siete estilos<span class="p">.</span></h2>
+      <p class="sub">Elige cómo se ve Temvra en Ajustes. Todos llevan el punto rojo de la línea del ahora y admiten tu propio color.</p>
+      <ul class="estilos">
+        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-poster-claro.webp" width="400" height="888"><img src="img/estilo-poster-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Póster."></picture></span><h3>Póster</h3><p>Atrevido: la pantalla es el reloj de arena.</p></li>
+        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-papel-claro.webp" width="400" height="888"><img src="img/estilo-papel-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Papel."></picture></span><h3>Papel</h3><p>Minimalista, con la regla del tiempo.</p></li>
+        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-expresivo-claro.webp" width="400" height="888"><img src="img/estilo-expresivo-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Expresivo."></picture></span><h3>Expresivo</h3><p>Formas grandes y blandas, como en Pixel.</p></li>
+        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-cristal-claro.webp" width="400" height="888"><img src="img/estilo-cristal-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Cristal."></picture></span><h3>Cristal</h3><p>Cristal sobre color o sobre tu foto.</p></li>
+        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-metro-claro.webp" width="400" height="888"><img src="img/estilo-metro-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Metro."></picture></span><h3>Metro</h3><p>Líneas, paradas y carteles, como el metro.</p></li>
+        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-instrumento-claro.webp" width="400" height="888"><img src="img/estilo-instrumento-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Instrumento."></picture></span><h3>Instrumento</h3><p>Esfera, aguja y teclas, como un aparato de Braun.</p></li>
+        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-riso-claro.webp" width="400" height="888"><img src="img/estilo-riso-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Riso."></picture></span><h3>Riso</h3><p>Dos tintas sobre papel, con tramas.</p></li>
+      </ul>
+      <p class="nota-estilos">Los estilos llegan con la nueva versión de Temvra.</p>
+    </div>
+  </section>
+
+  <section id="privacidad" class="seccion sobre-fondo" aria-labelledby="t-datos" style="padding-top:0">
+    <div class="wrap datos-tuyos">
+      <div>
+        <h2 id="t-datos" class="grande">Tus datos son tuyos<span class="p">.</span></h2>
+        <p class="sub">Temvra no tiene servidores que guarden lo que escribes. Todo se queda en tu dispositivo, salvo que tú decidas sincronizarlo con tu propio GitHub o enlazar tus dispositivos.</p>
+        <p class="enlaces"><a href="/privacidad">Política de privacidad</a><a href="/borrar-datos">Cómo borrar tus datos</a></p>
+      </div>
+      <ul class="hechos">
+        <li>Cuentas <span>Ninguna</span></li>
+        <li>Anuncios <span>Ninguno</span></li>
+        <li>Rastreo <span>Ninguno</span></li>
+        <li>Sin conexión <span>Funciona</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="kelestra" class="seccion sobre-fondo" aria-labelledby="t-autor" style="padding-top:0">
+    <div class="wrap autor">
+      <div class="ficha" aria-hidden="true"><img src="img/icono.webp" alt="" width="96" height="96"><div><b class="cartel">Temvra</b><span>de Kelestra</span></div></div>
+      <div>
+        <h2 id="t-autor" class="grande">Detrás de Temvra<span class="p">.</span></h2>
+        <p class="sub">Temvra la hace Kelestra, un estudio pequeño de España. Sin cuentas que crear, sin anuncios y sin servidores que guarden lo que escribes.</p>
+        <dl class="cifras"><div><dt>Precio</dt><dd>Gratis</dd></div><div><dt>Idiomas</dt><dd>10</dd></div><div><dt>Anuncios</dt><dd>Ninguno</dd></div></dl>
       </div>
     </div>
   </section>
 
-  <section id="preguntas" class="faq">
+  <section id="preguntas" class="seccion sobre-fondo" aria-labelledby="t-faq" style="padding-top:0">
     <div class="wrap faq-in">
       <div>
-        <h2>Preguntas frecuentes</h2>
+        <h2 id="t-faq" class="grande">Preguntas<span class="p">.</span></h2>
         <p class="sub">¿Algo más? Escríbenos a <a href="mailto:hola@temvra.es">hola@temvra.es</a>.</p>
       </div>
-      <div class="lista">
+      <div class="preguntas">
         <details><summary>¿Cuánto cuesta?</summary><p>Nada. Temvra es gratis y no tiene anuncios.</p></details>
         <details><summary>¿Necesito crear una cuenta?</summary><p>No. Temvra funciona sin cuentas y sin conexión. Todo se guarda en tu dispositivo.</p></details>
         <details><summary>¿Cómo paso mis datos a otro móvil?</summary><p>Puedes exportar una copia de seguridad desde Ajustes e importarla en el otro móvil, o vincular tu propio repositorio de GitHub para que tus notas, tu agenda y tus tiempos se sincronicen solos.</p></details>
@@ -250,16 +186,12 @@
     </div>
   </section>
 
-  <section id="probar" class="final">
+  <section id="probar" class="final morado" aria-labelledby="t-probar">
     <div class="wrap">
-      <div class="franja">
-        <span class="seda" aria-hidden="true"></span>
-        <p class="etiqueta">Muy pronto en Google Play</p>
-        <h2>Pruébala antes que nadie.</h2>
-        <p class="franja-txt">Temvra está en prueba antes de salir para todo el mundo. Escríbenos desde tu cuenta de Google y te mandamos la invitación.</p>
-        <div class="ctas"><a class="btn pri" href="mailto:hola@temvra.es?subject=Quiero%20probar%20Temvra">Quiero probarla</a><a class="btn" href="/soporte">Soporte</a></div>
-        <ul class="hechos"><li>Gratis</li><li>Sin cuentas ni anuncios</li><li>10 idiomas</li></ul>
-      </div>
+      <p class="eti" style="color:var(--tinta)"><i></i>Muy pronto en Google Play</p>
+      <h2 id="t-probar" style="margin-top:16px">Pruébala antes que nadie.</h2>
+      <p class="sub">Temvra está en prueba antes de salir para todo el mundo. Escríbenos desde tu cuenta de Google y te mandamos la invitación.</p>
+      <div class="ctas"><a class="b" href="mailto:hola@temvra.es?subject=Quiero%20probar%20Temvra">Quiero probarla</a><a class="b o" href="/soporte">Soporte</a></div>
     </div>
   </section>
 </main>
@@ -267,10 +199,10 @@
 <footer class="pie">
   <div class="wrap pie-in">
     <div class="pie-marca">
-      <a class="brand" href="./"><img src="icon.png" alt="" width="32" height="32">Temvra</a>
-      <p>Temporizadores, agenda, bloques de trabajo y notas en una sola app. Una app de <a href="https://kelestra-studio.github.io/">Kelestra</a>.</p>
+      <a class="marca cartel" href="./"><img src="img/icono.webp" alt="" width="30" height="30">Temvra</a>
+      <p>Temporizadores, circuitos, agenda por bloques y notas en una sola app. Una app de <a href="https://kelestra-studio.github.io/">Kelestra</a>.</p>
     </div>
-    <nav aria-label="Temvra"><h2>Temvra</h2><a href="./#funciones">Funciones</a><a href="./#preguntas">Preguntas</a><a href="./#probar">Pruébala</a></nav>
+    <nav aria-label="Temvra"><h2>Temvra</h2><a href="./#funciones">Funciones</a><a href="./#estilos">Estilos</a><a href="./#probar">Pruébala</a></nav>
     <nav aria-label="Ayuda"><h2>Ayuda</h2><a href="/soporte">Soporte</a><a href="/borrar-datos">Cómo borrar tus datos</a><a href="mailto:hola@temvra.es">hola@temvra.es</a></nav>
     <nav aria-label="Más"><h2>Más</h2><a href="/privacidad">Privacidad</a><a href="https://github.com/temvra">GitHub</a><a href="https://kelestra-studio.github.io/">Kelestra</a></nav>
   </div>

@@ -1,71 +1,62 @@
-/* Portada de Temvra: las pantallas se turnan, el rayo de la hora y el widget «Ahora» usan la hora de quien visita la web */
+/* Portada de Temvra: la línea del ahora marca la hora de quien visita la web, las pantallas de «Por dentro» se turnan con su barra
+   de pestañas y la barra de arriba marca en un recuadro blanco la parte de la página en la que estás */
 (() => {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = n => String(n).padStart(2, '0');
 
-  /* Escaparate: cambia de pantalla cada 5 s; se para al poner el ratón encima o al tocar una pestaña */
-  const vista = document.querySelector('.vista');
-  const pics = [...document.querySelectorAll('.pantallas picture')];
+  /* La línea del ahora: el punto avanza con el día y la etiqueta lleva la hora de quien visita */
+  const ahora = document.getElementById('ahora');
+  const tic = () => {
+    const d = new Date(), min = d.getHours() * 60 + d.getMinutes();
+    if (ahora) ahora.style.setProperty('--f', (min / 1440).toFixed(4));
+    document.querySelectorAll('.hora-ahora').forEach(e => { e.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes()); });
+  };
+  tic();
+  setInterval(tic, 30000);
+
+  /* Por dentro: pestañas con flechas del teclado; se turnan solas cada 6 s mientras se ven, hasta que se toca una */
   const tabs = [...document.querySelectorAll('.pestanas [role=tab]')];
-  if (vista && pics.length === tabs.length) {
-    let i = 0, parado = quieto, encima = false;
-    const ir = (n, foco) => {
-      i = (n + pics.length) % pics.length;
-      pics.forEach((p, k) => p.classList.toggle('on', k === i));
-      tabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
-      if (foco) tabs[i].focus();
-      vista.dataset.i = i;
-    };
+  const escena = document.getElementById('escena');
+  const figs = escena ? [...escena.querySelectorAll('figure')] : [];
+  const textos = [...document.querySelectorAll('.textos > div')];
+  let i = 0, parado = quieto, visible = false, encima = false;
+  const ir = (n, foco) => {
+    i = (n + tabs.length) % tabs.length;
+    tabs.forEach((b, k) => { b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
+    figs.forEach((f, k) => f.classList.toggle('on', k === i));
+    textos.forEach((t, k) => { t.hidden = k !== i; });
+    escena.setAttribute('aria-labelledby', tabs[i].id);
+    if (foco) tabs[i].focus();
+  };
+  if (escena && tabs.length === figs.length) {
     tabs.forEach((b, k) => {
       b.addEventListener('click', () => { parado = true; ir(k); });
       b.addEventListener('keydown', e => {
         const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
         if (d) { e.preventDefault(); parado = true; ir(i + d, true); }
+        else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); parado = true; ir(e.key === 'Home' ? 0 : tabs.length - 1, true); }
       });
     });
-    vista.addEventListener('mouseenter', () => { encima = true; });
-    vista.addEventListener('mouseleave', () => { encima = false; });
-    setInterval(() => { if (!parado && !encima && !document.hidden) ir(i + 1); }, 5000);
+    document.querySelectorAll('[data-ir]').forEach(a => a.addEventListener('click', () => { parado = true; ir(+a.dataset.ir); }));
+    const caja = escena.closest('.escaparate');
+    caja.addEventListener('mouseenter', () => { encima = true; });
+    caja.addEventListener('mouseleave', () => { encima = false; });
+    caja.addEventListener('focusin', () => { encima = true; });
+    caja.addEventListener('focusout', () => { encima = false; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .4 }).observe(escena);
+    setInterval(() => { if (!parado && visible && !encima && !document.hidden) ir(i + 1); }, 6000);
   }
 
-  /* El día en vivo, el widget y el circuito */
-  const dia = document.querySelector('.dia-vivo');
-  const horas = [...document.querySelectorAll('.dia-vivo .horas li')];
-  const fecha = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: 'numeric', month: 'short' });
-  const $ = s => document.querySelector(s);
-  const aro = $('.circuito .aro'), cSeg = $('.c-seg');
-  let vuelta = 45;
-  const tic = () => {
-    const d = new Date(), h = d.getHours(), m = d.getMinutes();
-    document.querySelectorAll('.hora-ahora').forEach(e => { e.textContent = pad(h) + ':' + pad(m); });
-    /* Línea de tiempo de cuatro horas que empieza en la hora anterior */
-    const ini = new Date(d); ini.setHours(h - 1, 0, 0, 0);
-    horas.forEach((li, k) => { li.textContent = pad((h + 23 + k) % 24) + ':00'; });
-    if (dia) dia.style.setProperty('--ahora', ((d - ini) / 144e5).toFixed(4));
-    /* Widget «Ahora»: la cena empieza dentro de dos horas en punto */
-    const wh = $('.w-hora'), ws = $('.w-seg'), wf = $('.w-fecha'), wc = $('.w-cuenta');
-    if (wh) wh.textContent = pad(h) + ':' + pad(m);
-    if (ws) ws.textContent = pad(d.getSeconds());
-    if (wf) { const t = fecha.format(d).replace(/\./g, ''); wf.textContent = t.charAt(0).toUpperCase() + t.slice(1); }
-    if (wc) {
-      const cena = new Date(d); cena.setHours(h + 2, 0, 0, 0);
-      const r = Math.floor((cena - d) / 1000);
-      wc.textContent = Math.floor(r / 3600) + ':' + pad(Math.floor(r / 60) % 60) + ':' + pad(r % 60);
-    }
-    /* Circuito: 45 s de sentadillas que vuelven a empezar */
-    if (!quieto && aro && cSeg) {
-      vuelta = vuelta <= 0 ? 45 : vuelta - 1;
-      cSeg.textContent = '0:' + pad(vuelta);
-      aro.style.setProperty('--p', (vuelta / 45).toFixed(3));
-    }
-  };
-  tic();
-  setInterval(tic, 1000);
-
-  /* A tu gusto: los colores cambian el del rayo de la demostración */
-  const gusto = document.querySelector('.gusto-demo');
-  document.querySelectorAll('.g-colores button').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.g-colores button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
-    if (gusto) gusto.style.setProperty('--rc', b.style.getPropertyValue('--s'));
-  }));
+  /* La barra de arriba: la parte en la que estás, en un recuadro blanco (como la pestaña abierta de la app) */
+  const enlaces = [...document.querySelectorAll('.barra nav a[href^="#"]')];
+  const partes = enlaces.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && partes.length) {
+    const vistas = new Set();
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => e.isIntersecting ? vistas.add(e.target) : vistas.delete(e.target));
+      const cur = partes.find(p => vistas.has(p));
+      enlaces.forEach(a => { if (cur && a.getAttribute('href') === '#' + cur.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    partes.forEach(p => io.observe(p));
+  }
 })();

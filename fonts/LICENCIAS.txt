@@ -1,6 +1,6 @@
 Fuente de esta web (versión reducida a los caracteres latinos):
 
-- Roboto (roboto.woff): Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
+- Roboto Flex (roboto-flex.woff2): Copyright 2017 The Roboto Flex Project Authors (https://github.com/googlefonts/roboto-flex)
 
 Se distribuye con la licencia SIL Open Font License, versión 1.1:
 
