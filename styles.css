@@ -31,16 +31,16 @@ h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;le
 /* La barra de arriba: negra también en claro, como la de abajo de la app. La parte en la que estás va en un recuadro blanco */
 .barra{position:sticky;top:0;z-index:20;background:var(--negro);color:#fff}
 .barra .wrap{display:flex;align-items:center;gap:4px;min-height:60px}
-.marca{display:flex;align-items:center;gap:10px;font-size:30px;margin-right:auto;text-decoration:none}
+.marca{display:flex;align-items:center;gap:10px;min-height:44px;font-size:30px;margin-right:auto;text-decoration:none}
 .marca img{width:30px;height:30px;border-radius:7px}
 .barra nav{display:flex;gap:2px}
-.barra nav a{font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:9px 11px;color:rgba(255,255,255,.8)}
+.barra nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:0 11px;color:rgba(255,255,255,.8)}
 .barra nav a:hover{color:#fff}
 .barra nav a[aria-current]{background:#fff;color:var(--negro)}
-.barra .cta{font-weight:850;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:8px 13px;border:2px solid #fff;margin-left:10px;white-space:nowrap}
+.barra .cta{display:inline-flex;align-items:center;min-height:44px;font-weight:850;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:0 13px;border:2px solid #fff;margin-left:10px;white-space:nowrap}
 .barra .cta:hover{background:#fff;color:var(--negro)}
 @media (max-width:900px){.barra nav a.opt{display:none}}
-@media (max-width:480px){.barra .cta.opt{display:none}.barra nav a{padding:9px 8px;font-size:13px}.marca{font-size:27px}}
+@media (max-width:480px){.barra .cta.opt{display:none}.barra nav a{padding:0 8px;font-size:13px}.marca{font-size:27px}}
 
 /* Botones: recuadros sin redondear; negros sobre el morado y del color del texto sobre el fondo */
 .b{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 22px;font-weight:850;font-size:16px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:var(--negro);color:#fff;border:2.5px solid var(--negro);white-space:nowrap}
@@ -67,14 +67,14 @@ h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;le
 .debajo .wrap{display:grid;gap:30px;padding-top:30px;padding-bottom:64px}
 .tel{position:relative;z-index:3;width:var(--tw);justify-self:center;margin-top:calc(-30px - var(--sube))}
 @media (max-width:899px){.tel{order:-1}.ahora b,.ahora span{display:none}}
-@media (min-width:900px){.debajo .wrap{grid-template-columns:1fr var(--tw);column-gap:40px}.tel{grid-column:2;grid-row:1 / span 2}}
+@media (min-width:900px){.debajo .wrap{grid-template-columns:1fr var(--tw);column-gap:40px}.tel{grid-column:2;grid-row:1 / span 2;align-self:start}}
 .movil{display:block;border-radius:46px;padding:9px;background:#050506;box-shadow:0 0 0 1px rgba(255,255,255,.16),0 50px 90px -40px rgba(0,0,0,.85)}
 .movil img{border-radius:37px;width:100%}
 @media (prefers-color-scheme:light){.movil{background:#121214;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 50px 90px -40px rgba(30,20,90,.45)}}
 .lead{font-weight:650;font-size:21px;line-height:1.42;max-width:34ch}
 .datos{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:22px;padding:0;font-weight:800;font-size:13.5px;letter-spacing:.12em;text-transform:uppercase}
-.datos li{list-style:none}
-.datos li+li::before{content:"·";margin-right:18px}
+.datos li{list-style:none;white-space:nowrap}
+.datos li::before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;margin-right:8px;vertical-align:2px}
 
 /* Lo que trae: la lista de Póster («Hoy · lo que queda») con números de cartel a la derecha */
 .lista{margin-top:38px}
@@ -108,10 +108,11 @@ h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;le
 .rayo{position:absolute;z-index:-1;left:-100vw;right:-100vw;height:3px;top:calc(9px + var(--f) * (var(--mw) - 18px) * 2.2203);background:var(--ahora);box-shadow:0 0 16px rgba(255,77,106,.55)}
 .escena figure.pc .rayo{top:calc(3px + var(--f) * (min(100cqw,820px) - 6px) * .6665)}
 .pestanas{display:flex;flex-wrap:wrap;gap:4px;padding:6px;background:var(--negro);width:max-content;max-width:100%}
-.pestanas button{font:850 14px/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8);background:none;border:0;padding:11px 12px;cursor:pointer}
+.pestanas button{min-height:44px;font:850 14px/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8);background:none;border:0;padding:0 12px;cursor:pointer}
 .pestanas button:hover{color:#fff}
 .pestanas button[aria-selected="true"]{background:#fff;color:var(--negro)}
-@media (max-width:480px){.pestanas button{padding:10px 8px;font-size:13px;letter-spacing:.04em}}
+@media (max-width:480px){.pestanas{gap:0;padding:4px}.pestanas button{padding:0 7px;font-size:12.5px;letter-spacing:.03em}}
+@media (max-width:370px){.pestanas button{padding:0 5px;font-size:12px;letter-spacing:.02em}}
 .textos{margin-top:24px;min-height:8.5em}
 .textos p{font-weight:600;font-size:18px;line-height:1.45;color:var(--suave);max-width:40ch;margin-top:8px}
 
@@ -131,7 +132,8 @@ h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;le
 .hechos{list-style:none;padding:0;border-top:3px solid var(--texto)}
 .hechos li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1.5px solid var(--linea);font-weight:850;font-variation-settings:"wdth" 60;font-size:20px;text-transform:uppercase;letter-spacing:.02em}
 .hechos li span{color:var(--ahora-t)}
-.enlaces{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:22px;font-weight:700}
+.enlaces{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:14px;font-weight:700}
+.enlaces a{display:inline-block;padding:10px 0}
 
 /* Detrás de Temvra */
 .autor{display:grid;gap:28px;align-items:center}
@@ -165,17 +167,18 @@ h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;le
 @media (min-width:760px){.pie-in{grid-template-columns:1.6fr 1fr 1fr 1fr}}
 .pie .marca{color:#fff;font-size:28px}
 .pie-marca p{margin-top:14px;max-width:34ch;line-height:1.5}
-.pie nav{display:flex;flex-direction:column;gap:9px}
-.pie nav h2{font-size:15px;font-weight:800;font-variation-settings:normal;letter-spacing:.14em;line-height:1.2;color:#fff;margin-bottom:4px}
+.pie nav{display:flex;flex-direction:column;gap:0}
+.pie nav h2{font-size:15px;font-weight:800;font-variation-settings:normal;letter-spacing:.14em;line-height:1.2;color:#fff;margin-bottom:2px}
 .pie a{text-decoration:none}
+.pie nav a{padding:10px 0;line-height:1.5}
 .pie a:hover{color:#fff;text-decoration:underline}
 .pie-bajo{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:40px;padding-top:20px;border-top:1.5px solid rgba(255,255,255,.18);font-size:13.5px;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
 
 /* Páginas de texto (privacidad, soporte, borrar datos y 404): el mismo contenido, con letra de lectura más ligera */
 .doc{max-width:780px;padding-top:44px;padding-bottom:72px;font-weight:450;font-size:17px;line-height:1.62}
-.doc h1{font-size:clamp(54px,9vw,104px);margin:6px 0 16px}
+.doc h1{font-size:clamp(54px,9vw,104px);line-height:1.02;margin:6px 0 16px}
 .doc .date{color:var(--suave);font-weight:600;font-size:15.5px;margin-bottom:30px}
-.doc h2{font-size:clamp(34px,4.6vw,46px);margin:46px 0 14px}
+.doc h2{font-size:clamp(34px,4.6vw,46px);line-height:1.04;margin:46px 0 14px}
 .doc h3{font-size:19px;margin:26px 0 8px}
 .doc p,.doc li{color:color-mix(in srgb,var(--texto) 90%,transparent)}
 .doc p{margin:0 0 12px}
