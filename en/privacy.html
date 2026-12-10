@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title translate="no">Privacy · Temvra</title>
+<meta name="description" content="Temvra's privacy policy: your data stays on your device.">
+<link rel="canonical" href="https://temvra.es/en/privacy">
+<link rel="alternate" hreflang="es" href="https://temvra.es/privacidad">
+<link rel="alternate" hreflang="en" href="https://temvra.es/en/privacy">
+<link rel="alternate" hreflang="x-default" href="https://temvra.es/en/privacy">
+<meta name="theme-color" content="#0B0B0D">
+<link rel="icon" href="/favicon.png">
+<link rel="stylesheet" href="/styles.css?v=20261210">
+</head>
+<body>
+<a class="salta" href="#content">Skip to content</a>
+<header class="barra">
+  <div class="wrap">
+    <a class="marca cartel" translate="no" href="/en/"><img src="/img/icono.webp" alt="" width="30" height="30">Temvra</a>
+    <nav aria-label="Main"><a class="opt" href="/en/#features">Features</a><a href="/en/support">Support</a><a href="/en/privacy" aria-current="page">Privacy</a></nav>
+    <a class="idioma opt" href="/privacidad" hreflang="es" lang="es">ES<span class="vh"> Español</span></a>
+    <a class="cta opt" href="/en/#try">Try it</a>
+  </div>
+</header>
+
+<main class="wrap sobre-fondo" id="content">
+<article class="doc">
+  <h1>Privacy policy</h1>
+  <p class="date">Last updated: November 30, 2026. This is a translation of the <a href="/privacidad" hreflang="es">Spanish version</a>; if the two ever differ, the Spanish version prevails.</p>
+
+  <div class="summary">
+    <strong>In short</strong>
+    <ul>
+      <li>Temvra has no accounts and no servers of its own: what you save in the app stays on your device.</li>
+      <li>There are no ads and no analytics or tracking tools, and we don't sell or share data with anyone. The only exception is the QR code scanner, which is Google's and sends Google technical diagnostic data (we explain it in section 3).</li>
+      <li>It only connects to the internet or to other devices for the features you turn on, such as syncing with your own GitHub, pairing your devices, sending something by NFC, connecting an AI assistant or checking public holidays.</li>
+    </ul>
+  </div>
+
+  <h2>1. Who is responsible</h2>
+  <p>Temvra is an app developed by René Serrano Castro, who publishes apps under the trade name <a href="https://kelestra-studio.github.io/" translate="no"><strong>Kelestra</strong></a> (Spain). For any privacy questions you can write to <a href="mailto:hola@temvra.es">hola@temvra.es</a>.</p>
+
+  <h2>2. What data the app stores and where</h2>
+  <p>Everything you create in Temvra (timers, alarms, circuits, calendar events and appointments, work blocks, notes, logs, images and files you attach, Focus sessions and statistics, and your settings) is saved <strong>only in the app's storage on your device</strong>. Kelestra doesn't receive, see or keep any of that data.</p>
+  <p>If you choose to save a notes vault in a folder on your device or your computer, the files are written to that folder, which only you control.</p>
+  <p>The backups you export from the app (.zip files) are saved wherever you choose. Also, if Android backup is turned on in your Google account, the system may include the app's data in that backup. Google manages it according to your Android settings and its <a href="https://policies.google.com/privacy?hl=en">privacy policy</a>.</p>
+
+  <h2>3. Optional features that connect to other services</h2>
+  <p>These features are only used if you turn them on or use them. In each case, the data travels directly between your device and the service, without going through Kelestra:</p>
+  <table>
+    <thead><tr><th>Feature</th><th>What is sent, and to whom</th></tr></thead>
+    <tbody>
+      <tr><td>GitHub sync</td><td>If you link your GitHub account, your notes, your calendar and your times are uploaded to and downloaded from <strong>your own repository</strong> on GitHub with a token that you create. The token is stored encrypted on your device. The <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a> applies.</td></tr>
+      <tr><td>Public holidays</td><td>To mark public holidays, the app queries the public Nager.Date service (date.nager.at). Only the year and the country code are sent.</td></tr>
+      <tr><td>Subscribed calendars</td><td>If you add a calendar's address (.ics), the app downloads it from that address.</td></tr>
+      <tr><td>Voice dictation</td><td>In the Android app, the Quick capture microphone uses the phone's own speech recognition. Temvra doesn't record or receive the audio: it only receives the recognized text, which is saved on your device like the rest of your data. If the language is downloaded on the phone, recognition happens offline; if not, the system's speech service (usually Google's) may send the audio to its servers to turn it into text, under its own terms. The PC app has no dictation of its own.</td></tr>
+      <tr><td>Sharing</td><td>When you share a note, an event or a time, the content goes inside the file or the link that you send through the app you choose (WhatsApp, email…). In Temvra links, the content goes after the “#” sign, a part that the browser doesn't send to any server.</td></tr>
+      <tr><td>Device pairing</td><td>If you pair another device of yours, your notes, folders, attachments and calendar go <strong>directly from one device to the other</strong>, over your local network or over the phone's own Wi-Fi (a temporary network without internet that Android creates just for pairing), encrypted (AES-GCM). They don't go through any server. A new device is only paired if you accept the same code on both. To find each other, the devices exchange, unencrypted, their name, an identifier, a public key, their network addresses and the port. While the pairing sheet is open, the phone announces itself over Bluetooth and on the local network, and any nearby device can read that data over Bluetooth. The password of the phone's own Wi-Fi never goes over Bluetooth: it's only passed with the QR code or by bringing the phones together with NFC. When you bring two phones together with NFC, the link to pair them is passed. With devices already paired and the app open, the app looks for them on your network by their identifier.</td></tr>
+      <tr><td>Send by NFC</td><td>If you bring your phone close to another one that has Temvra to send it a note or a file, the other phone receives over NFC, unencrypted, your device's name, the name and size of what you're sending, your network addresses and the port, a one-time key that expires after two minutes and, if you've turned on the phone's own Wi-Fi, its name and password. Then the content goes directly from one phone to the other over the network, encrypted (AES-GCM) with that key, without going through any server. The other phone may belong to someone else: it only receives what you choose to send.</td></tr>
+      <tr><td>QR code scanner</td><td>To read the “Device pairing” QR code, the app uses the Google Play services code scanner (ML Kit): the camera is opened by Google Play services, not by Temvra, the images are processed on the phone and Temvra only receives the code's text. According to Google, the scanner sends Google, encrypted (HTTPS), technical data for diagnostics and usage statistics: device information (manufacturer, model and system version) and app information (package name and version), a device identifier and an installation identifier, performance, the scanner's configuration, event types and error codes. Google states that it doesn't share this data with third parties. The <a href="https://policies.google.com/privacy?hl=en">Google Privacy Policy</a> and its <a href="https://developers.google.com/ml-kit/android-data-disclosure">information about ML Kit data</a> apply.</td></tr>
+      <tr><td>AI assistants</td><td>In Settings › AI assistants you can save in Temvra what you share from an assistant (ChatGPT, Claude, Gemini…): the text is saved as a note on your device, and the only thing the app looks at about the app you share from is its name, to choose the folder. If you connect an assistant to your GitHub repository, with the assistant's own GitHub connector or with a connector of your own that you set up in your Cloudflare account, the assistant reads and writes in your repository under its own terms, without going through Kelestra. The app saves in your repository the file <code>.temvra-asistente.json</code> with the folders the assistant is allowed to write in, and the “Check” button connects to your connector's address, which contains your secret key.</td></tr>
+      <tr><td>Updates</td><td>The version downloaded outside Google Play checks GitHub to see whether there's a new version and, if there is, downloads it from there. It doesn't send your data. The Google Play version is updated through Google Play.</td></tr>
+      <tr><td>External links</td><td>Opening a location in Google Maps, a video call, a WhatsApp chat, or the web pages and other apps' shortcuts that you put in the “Shortcuts” widget takes you to those apps or websites, which have their own policies.</td></tr>
+    </tbody>
+  </table>
+  <p>As with any internet connection, the service the app connects to can see your connection's IP address.</p>
+
+  <h2>4. Permissions the app asks for</h2>
+  <ul>
+    <li><strong>Notifications:</strong> to alert you to alarms, reminders and the running timer.</li>
+    <li><strong>Exact alarms:</strong> so that alarms and reminders ring on time.</li>
+    <li><strong>Full screen:</strong> to show the alarm even when the phone is locked.</li>
+    <li><strong>Foreground service and keep awake:</strong> so that the alarm and the timer keep ringing with the app in the background.</li>
+    <li><strong>Run at startup:</strong> to reschedule your alarms after a restart.</li>
+    <li><strong>Vibration and audio settings:</strong> to vibrate and lower the volume of other music while an alert is ringing.</li>
+    <li><strong>Internet:</strong> only for the optional features in the previous section.</li>
+    <li><strong>Usage access</strong> (Focus, if you turn it on; only in the version downloaded outside Google Play): to know how much time you spend in each app and apply the limits you set on the apps that distract you.</li>
+    <li><strong>Accessibility service</strong> (Focus, if you turn it on; only in the version downloaded outside Google Play): only to know which app comes to the foreground and to cover the apps you've chosen with a notice screen when their time is up. It doesn't read what's on the screen or what you type.</li>
+    <li><strong>Nearby devices, Bluetooth, Wi-Fi and NFC</strong> (“Device pairing”, if you use it): to find your other devices and connect to them over your local network, over the phone's own Wi-Fi, over Bluetooth or by bringing them together with NFC.</li>
+    <li><strong>Location</strong> (only on Android 12 or earlier, and only for “Device pairing”): those Android versions require it to search for Wi-Fi networks and Bluetooth devices. The app doesn't read or store your location.</li>
+    <li><strong>List of apps on the phone</strong> (Focus and the “Shortcuts” widget): so you can choose which apps distract you, or which apps and shortcuts you want close at hand.</li>
+    <li><strong>Install updates and exclude from battery optimization</strong> (only the version downloaded outside Google Play): to install new versions, which Android asks you to confirm each time, and so that alarms aren't delayed.</li>
+  </ul>
+  <p>What Focus learns through these permissions (which apps you use and for how long) is processed and stored only on your device: it doesn't leave it, isn't shared with anyone and isn't synced with GitHub. You can withdraw these permissions whenever you want in Android's settings.</p>
+  <p>The app doesn't read your location or access your contacts, your camera or your microphone (the QR scanner is opened by Google Play services and dictation is handled by the system's speech recognition). It only sees images and files when you choose them as attachments.</p>
+
+  <h2>5. What we don't do</h2>
+  <ul>
+    <li>We don't show ads.</li>
+    <li>We don't use analytics, tracking or advertising tools. (The Google Play services QR scanner sends Google technical diagnostic and usage data: see section 3.)</li>
+    <li>We don't create profiles, we don't sell data and we don't share it with third parties.</li>
+  </ul>
+
+  <h2>6. How long data is kept and how to delete it</h2>
+  <p>The data stays on your device until you delete it from the app or uninstall the app. If you use GitHub sync, you control the data in your repository from your GitHub account. You'll find the detailed steps in <a href="/en/delete-data">How to delete your data</a>.</p>
+
+  <h2>7. Your rights</h2>
+  <p>Since Kelestra doesn't store your data on any servers, there's no data of yours for us to access, correct or delete: you can do it directly in the app. If you have any questions or requests, write to us at <a href="mailto:hola@temvra.es">hola@temvra.es</a>. You can also file a complaint with the Spanish Data Protection Agency (<span lang="es">Agencia Española de Protección de Datos</span>, <a href="https://www.aepd.es">aepd.es</a>).</p>
+
+  <h2>8. Children</h2>
+  <p>Temvra is a general-purpose app, and Kelestra doesn't collect personal data from anyone, children included.</p>
+
+  <h2>9. This website</h2>
+  <p>This website doesn't use cookies of its own, analytics or advertising. It's served through Cloudflare (temvra.es) and GitHub Pages (temvra.github.io), which may log technical data about visits, such as the IP address, for security reasons. Cloudflare may use a technical security cookie, for example if it has to check that a visit isn't a bot.</p>
+
+  <h2>10. Changes to this policy</h2>
+  <p>If anything changes, we'll publish it on this page with a new update date.</p>
+</article>
+</main>
+
+<footer class="pie">
+  <div class="wrap pie-in">
+    <div class="pie-marca">
+      <a class="marca cartel" translate="no" href="/en/"><img src="/img/icono.webp" alt="" width="30" height="30">Temvra</a>
+      <p><span>Timers, circuits, a time-blocking calendar and notes in one app. An app by</span> <a href="https://kelestra-studio.github.io/" translate="no">Kelestra</a><span>.</span></p>
+    </div>
+    <nav aria-labelledby="pie-temvra"><h2 id="pie-temvra" translate="no">Temvra</h2><a href="/en/#features">Features</a><a href="/en/#styles">Styles</a><a href="/en/#try">Try it</a></nav>
+    <nav aria-label="Help"><h2>Help</h2><a href="/en/support">Support</a><a href="/en/delete-data">How to delete your data</a><a href="mailto:hola@temvra.es">hola@temvra.es</a></nav>
+    <nav aria-label="More"><h2>More</h2><a href="/en/privacy">Privacy</a><a href="https://github.com/temvra">GitHub</a><a href="https://kelestra-studio.github.io/" translate="no">Kelestra</a></nav>
+  </div>
+  <div class="wrap pie-bajo"><span translate="no">© 2026 Kelestra</span><span>Made in Spain</span><a class="idioma" href="/privacidad" hreflang="es" lang="es">Español</a></div>
+</footer>
+</body>
+</html>
