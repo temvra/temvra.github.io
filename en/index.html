@@ -115,15 +115,18 @@
     <div class="wrap">
       <h2 id="t-styles" class="grande">Seven styles<span class="p">.</span></h2>
       <p class="sub">Choose how Temvra looks in Settings. They all keep the red dot of the Now line and take your own color.</p>
-      <ul class="estilos">
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-poster-claro.webp" width="400" height="888"><img src="/img/estilo-poster-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Poster style."></picture></span><h3>Poster</h3><p>Bold: the screen is the hourglass.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-papel-claro.webp" width="400" height="888"><img src="/img/estilo-papel-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Paper style."></picture></span><h3>Paper</h3><p>Minimal, with the time ruler.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-expresivo-claro.webp" width="400" height="888"><img src="/img/estilo-expresivo-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Expressive style."></picture></span><h3>Expressive</h3><p>Big, soft shapes, like on a Pixel.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-cristal-claro.webp" width="400" height="888"><img src="/img/estilo-cristal-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Glass style."></picture></span><h3>Glass</h3><p>Glass over a color or over your photo.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-metro-claro.webp" width="400" height="888"><img src="/img/estilo-metro-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Metro style."></picture></span><h3>Metro</h3><p>Lines, stops and signs, like the subway.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-instrumento-claro.webp" width="400" height="888"><img src="/img/estilo-instrumento-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Instrument style."></picture></span><h3>Instrument</h3><p>Dial, needle and keys, like a Braun device.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-riso-claro.webp" width="400" height="888"><img src="/img/estilo-riso-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Riso style."></picture></span><h3>Riso</h3><p>Two inks on paper, with halftones.</p></li>
+      <p class="pista" id="pista-estilos" hidden>Pick one to see the whole page in that style.</p>
+      <ul class="estilos" data-activo="poster" data-chip="Active">
+        <li data-estilo="poster"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-poster-claro.webp" width="400" height="888"><img src="/img/estilo-poster-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Poster style."></picture></span><h3>Poster</h3><p>Bold: the screen is the hourglass.</p></li>
+        <li data-estilo="papel"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-papel-claro.webp" width="400" height="888"><img src="/img/estilo-papel-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Paper style."></picture></span><h3>Paper</h3><p>Minimal, with the time ruler.</p></li>
+        <li data-estilo="expresivo"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-expresivo-claro.webp" width="400" height="888"><img src="/img/estilo-expresivo-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Expressive style."></picture></span><h3>Expressive</h3><p>Big, soft shapes, like on a Pixel.</p></li>
+        <li data-estilo="cristal"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-cristal-claro.webp" width="400" height="888"><img src="/img/estilo-cristal-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Glass style."></picture></span><h3>Glass</h3><p>Glass over a color or over your photo.</p></li>
+        <li data-estilo="metro"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-metro-claro.webp" width="400" height="888"><img src="/img/estilo-metro-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Metro style."></picture></span><h3>Metro</h3><p>Lines, stops and signs, like the subway.</p></li>
+        <li data-estilo="instrumento"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-instrumento-claro.webp" width="400" height="888"><img src="/img/estilo-instrumento-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Instrument style."></picture></span><h3>Instrument</h3><p>Dial, needle and keys, like a Braun device.</p></li>
+        <li data-estilo="riso"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="/img/estilo-riso-claro.webp" width="400" height="888"><img src="/img/estilo-riso-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuit in the Riso style."></picture></span><h3>Riso</h3><p>Two inks on paper, with halftones.</p></li>
       </ul>
+      <div class="aviso-estilo" hidden data-vuelta="Back to the Poster style."><p><b><span class="nombre-estilo">Paper</span> style</b> The whole page now uses this style.</p><button type="button" class="volver">Back to Poster</button></div>
+      <p class="vh" role="status" id="estado-estilo"></p>
       <p class="nota-estilos">The styles arrive with the new version of Temvra.</p>
     </div>
   </section>
@@ -194,6 +197,7 @@
   </div>
   <div class="wrap pie-bajo"><span translate="no">© 2026 Kelestra</span><span>Made in Spain</span><a class="idioma" href="/" hreflang="es" lang="es">Español</a></div>
 </footer>
-<script src="/inicio.js?v=20261209" defer></script>
+<link rel="stylesheet" href="/estilos.css?v=20261211">
+<script src="/inicio.js?v=20261211" defer></script>
 </body>
 </html>

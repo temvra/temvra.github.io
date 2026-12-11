@@ -139,15 +139,18 @@
     <div class="wrap">
       <h2 id="t-estilos" class="grande">Siete estilos<span class="p">.</span></h2>
       <p class="sub">Elige cómo se ve Temvra en Ajustes. Todos llevan el punto rojo de la línea del ahora y admiten tu propio color.</p>
-      <ul class="estilos">
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-poster-claro.webp" width="400" height="888"><img src="img/estilo-poster-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Póster."></picture></span><h3>Póster</h3><p>Atrevido: la pantalla es el reloj de arena.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-papel-claro.webp" width="400" height="888"><img src="img/estilo-papel-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Papel."></picture></span><h3>Papel</h3><p>Minimalista, con la regla del tiempo.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-expresivo-claro.webp" width="400" height="888"><img src="img/estilo-expresivo-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Expresivo."></picture></span><h3>Expresivo</h3><p>Formas grandes y blandas, como en Pixel.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-cristal-claro.webp" width="400" height="888"><img src="img/estilo-cristal-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Cristal."></picture></span><h3>Cristal</h3><p>Cristal sobre color o sobre tu foto.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-metro-claro.webp" width="400" height="888"><img src="img/estilo-metro-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Metro."></picture></span><h3>Metro</h3><p>Líneas, paradas y carteles, como el metro.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-instrumento-claro.webp" width="400" height="888"><img src="img/estilo-instrumento-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Instrumento."></picture></span><h3>Instrumento</h3><p>Esfera, aguja y teclas, como un aparato de Braun.</p></li>
-        <li><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-riso-claro.webp" width="400" height="888"><img src="img/estilo-riso-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Riso."></picture></span><h3>Riso</h3><p>Dos tintas sobre papel, con tramas.</p></li>
+      <p class="pista" id="pista-estilos" hidden>Pulsa uno y verás toda la página con ese estilo.</p>
+      <ul class="estilos" data-activo="poster" data-chip="Activo">
+        <li data-estilo="poster"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-poster-claro.webp" width="400" height="888"><img src="img/estilo-poster-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Póster."></picture></span><h3>Póster</h3><p>Atrevido: la pantalla es el reloj de arena.</p></li>
+        <li data-estilo="papel"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-papel-claro.webp" width="400" height="888"><img src="img/estilo-papel-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Papel."></picture></span><h3>Papel</h3><p>Minimalista, con la regla del tiempo.</p></li>
+        <li data-estilo="expresivo"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-expresivo-claro.webp" width="400" height="888"><img src="img/estilo-expresivo-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Expresivo."></picture></span><h3>Expresivo</h3><p>Formas grandes y blandas, como en Pixel.</p></li>
+        <li data-estilo="cristal"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-cristal-claro.webp" width="400" height="888"><img src="img/estilo-cristal-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Cristal."></picture></span><h3>Cristal</h3><p>Cristal sobre color o sobre tu foto.</p></li>
+        <li data-estilo="metro"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-metro-claro.webp" width="400" height="888"><img src="img/estilo-metro-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Metro."></picture></span><h3>Metro</h3><p>Líneas, paradas y carteles, como el metro.</p></li>
+        <li data-estilo="instrumento"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-instrumento-claro.webp" width="400" height="888"><img src="img/estilo-instrumento-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Instrumento."></picture></span><h3>Instrumento</h3><p>Esfera, aguja y teclas, como un aparato de Braun.</p></li>
+        <li data-estilo="riso"><span class="movil"><picture><source media="(prefers-color-scheme: light)" srcset="img/estilo-riso-claro.webp" width="400" height="888"><img src="img/estilo-riso-oscuro.webp" width="400" height="888" loading="lazy" alt="Circuito en el estilo Riso."></picture></span><h3>Riso</h3><p>Dos tintas sobre papel, con tramas.</p></li>
       </ul>
+      <div class="aviso-estilo" hidden data-vuelta="Has vuelto al estilo Póster."><p><b>Estilo <span class="nombre-estilo">Papel</span></b> Ahora toda la página se ve con este estilo.</p><button type="button" class="volver">Volver a Póster</button></div>
+      <p class="vh" role="status" id="estado-estilo"></p>
       <p class="nota-estilos">Los estilos llegan con la nueva versión de Temvra.</p>
     </div>
   </section>
@@ -218,6 +221,7 @@
   </div>
   <div class="wrap pie-bajo"><span translate="no">© 2026 Kelestra</span><span>Hecha en España</span><a class="idioma" href="/en/" hreflang="en" lang="en">English</a></div>
 </footer>
-<script src="inicio.js?v=20261209" defer></script>
+<link rel="stylesheet" href="estilos.css?v=20261211">
+<script src="inicio.js?v=20261211" defer></script>
 </body>
 </html>

@@ -1,5 +1,6 @@
 /* Portada de Temvra: la línea del ahora marca la hora de quien visita la web, las pantallas de «Por dentro» se turnan con su barra
-   de pestañas y la barra de arriba marca en un recuadro blanco la parte de la página en la que estás */
+   de pestañas, la barra de arriba marca en un recuadro blanco la parte de la página en la que estás y, en «Siete estilos», al pulsar
+   uno toda la portada se ve con ese estilo de la app */
 (() => {
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const pad = n => String(n).padStart(2, '0');
@@ -58,5 +59,90 @@
       enlaces.forEach(a => { if (cur && a.getAttribute('href') === '#' + cur.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
     }, { rootMargin: '-45% 0px -50% 0px' });
     partes.forEach(p => io.observe(p));
+  }
+
+  /* Siete estilos: al pulsar uno, toda la portada se ve con ese estilo (colores, letras, formas y la pantalla del móvil de arriba,
+     con estilos.css) y un aviso abajo lo dice y deja volver a Póster. No se guarda: en otra página o al volver a entrar, es Póster */
+  const lista = document.querySelector('ul.estilos');
+  const aviso = document.querySelector('.aviso-estilo');
+  const estado = document.getElementById('estado-estilo');
+  if (lista && aviso && estado) {
+    const raiz = document.documentElement;
+    const tarjetas = [...lista.querySelectorAll('li[data-estilo]')];
+    const nombre = {};
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const temaPoster = meta ? meta.content : '#0B0B0D';
+    const fotos = [...document.querySelectorAll('.tel source[srcset], .tel img')];
+    const tel = document.querySelector('.tel img');
+    const letras = { papel: ['400 1em Literata'], metro: ['800 1em "Adwaita Sans"'], riso: ['400 1em "Duo Temvra"', '700 1em "Duo Temvra"'] };
+    const ruta = (url, e) => url.replace(/movil-circuito(-[a-z]+)?-(claro|oscuro)/, 'movil-circuito' + (e === 'poster' ? '' : '-' + e) + '-$2');
+    const aTiempo = (ps, ms) => Promise.race([Promise.allSettled(ps), new Promise(r => setTimeout(r, ms))]);
+    const pintarTema = () => { if (meta) meta.content = getComputedStyle(raiz).getPropertyValue('--tema').trim() || temaPoster; };
+    let activo = lista.dataset.activo || 'poster', turno = 0;
+
+    const marcar = () => tarjetas.forEach(li => {
+      const si = li.dataset.estilo === activo;
+      li.classList.toggle('activo', si);
+      li.querySelector('h3 button').setAttribute('aria-pressed', String(si));
+    });
+    const decir = texto => { estado.textContent = ''; setTimeout(() => { estado.textContent = texto; }, 60); };
+
+    const poner = async (e, ancla) => {
+      if (e === activo || !nombre[e]) return;
+      const mio = ++turno;
+      // Antes de cambiar, que estén ya las letras y la pantalla del móvil, para que no se vea a medias
+      const espera = (letras[e] || []).map(f => document.fonts ? document.fonts.load(f) : null);
+      if (tel) { const pre = new Image(); pre.src = ruta(tel.currentSrc || tel.src, e); espera.push(pre.decode()); }
+      await aTiempo(espera, 1200);
+      if (mio !== turno) return;
+      const antes = ancla ? ancla.getBoundingClientRect().top : 0;
+      const cambiar = () => {
+        // La tarjeta pulsada se queda donde estaba aunque cambie el alto de lo de arriba
+        raiz.style.overflowAnchor = document.body.style.overflowAnchor = 'none';
+        if (e === 'poster') raiz.removeAttribute('data-estilo'); else raiz.dataset.estilo = e;
+        fotos.forEach(f => {
+          if (f.tagName === 'SOURCE') f.srcset = ruta(f.getAttribute('srcset'), e);
+          else { f.src = ruta(f.getAttribute('src'), e); f.alt = f.alt.replace(nombre[activo], nombre[e]); }
+        });
+        activo = lista.dataset.activo = e;
+        marcar();
+        pintarTema();
+        aviso.querySelector('.nombre-estilo').textContent = nombre[e];
+        aviso.hidden = e === 'poster';
+        if (ancla) {
+          const d = ancla.getBoundingClientRect().top - antes;
+          if (Math.abs(d) > 1) window.scrollBy({ top: d, behavior: 'instant' });
+        }
+        requestAnimationFrame(() => { raiz.style.overflowAnchor = document.body.style.overflowAnchor = ''; });
+        decir(e === 'poster' ? aviso.dataset.vuelta : [...aviso.querySelector('p').childNodes].map(n => n.textContent.trim()).filter(Boolean).join('. '));
+      };
+      if (document.startViewTransition && !quieto) document.startViewTransition(cambiar); else cambiar();
+    };
+
+    // El nombre de cada tarjeta pasa a ser un botón que ocupa toda la tarjeta; la elegida lleva «Activo»
+    tarjetas.forEach(li => {
+      const h3 = li.querySelector('h3');
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = nombre[li.dataset.estilo] = h3.textContent.trim();
+      b.setAttribute('aria-describedby', 'pista-estilos');
+      h3.replaceChildren(b);
+      const chip = document.createElement('span');
+      chip.className = 'chip-activo';
+      chip.setAttribute('aria-hidden', 'true');
+      chip.textContent = lista.dataset.chip || '';
+      li.append(chip);
+      b.addEventListener('click', () => poner(li.dataset.estilo, li));
+    });
+    marcar();
+    const pista = document.getElementById('pista-estilos');
+    if (pista) pista.hidden = false;
+    aviso.querySelector('.volver').addEventListener('click', () => {
+      const centro = document.elementFromPoint(innerWidth / 2, innerHeight / 2);
+      poner('poster', centro && !aviso.contains(centro) && !centro.closest('.barra') ? centro : null);
+      const b = lista.querySelector('li[data-estilo="poster"] h3 button');
+      if (b) b.focus({ preventScroll: true });
+    });
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', pintarTema);
   }
 })();
