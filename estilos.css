@@ -44,7 +44,7 @@
 :root[data-estilo] :is(.lista h2,.pie nav h2,.eti,.datos,.cifras dt,.pie-bajo){font-family:var(--l-f);font-weight:var(--l-w);font-variation-settings:normal;text-transform:var(--l-tt);letter-spacing:var(--l-ls)}
 :root[data-estilo] :is(.lista h2,.pie nav h2){line-height:1.2}
 :root[data-estilo] :is(.barra nav a,.barra .cta,.barra .idioma,.pestanas button,.b){font-family:var(--k-f);font-weight:var(--k-w);font-variation-settings:var(--k-v);text-transform:var(--k-tt);letter-spacing:var(--k-ls)}
-:root[data-estilo] :is(.sub,.lista p,.textos p,.estilos p,.nota-estilos,.preguntas details p,.pie,.enlaces){font-weight:var(--c-w)}
+:root[data-estilo] :is(.sub,.lista p,.textos p,.estilos p,.nota-estilos,.aviso-win,.preguntas details p,.pie,.enlaces){font-weight:var(--c-w)}
 :root[data-estilo] .lead{font-weight:calc(var(--c-w) + 100)}
 :root[data-estilo] .arriba h1{font-size:clamp(50px,8.8vw,134px)}
 :root[data-estilo] .seccion h2.grande{font-size:clamp(42px,6.6vw,96px)}

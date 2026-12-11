@@ -26,7 +26,8 @@ main{flex:1 0 auto;overflow-x:clip}
 h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;letter-spacing:.02em;line-height:1.1;font-size:21px}
 .p{color:var(--ahora-t)}
 .eti{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--suave)}
-.eti i{width:10px;height:10px;border-radius:50%;background:var(--ahora);flex:none}
+/* Si la etiqueta ocupa dos líneas (320 px, o «… y Windows»), el punto se queda a la altura de la primera */
+.eti i{width:10px;height:10px;border-radius:50%;background:var(--ahora);flex:none;align-self:flex-start;margin-top:.25em;margin-top:calc(.5lh - 5px)}
 
 /* La barra de arriba: negra también en claro, como la de abajo de la app. La parte en la que estás va en un recuadro blanco */
 .barra{position:sticky;top:0;z-index:20;background:var(--negro);color:#fff}
@@ -62,6 +63,9 @@ h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;le
 /* El de Google Play es el botón más largo: con la ventana muy estrecha (320 px) parte el texto en dos líneas en vez de salirse.
    «Google Play» lleva un espacio duro para no quedar partido */
 .b.tienda{white-space:normal;text-align:center;line-height:1.2;padding-block:8px}
+/* Bajo los botones de descarga: para qué Windows es y qué pulsar en el aviso de Windows, porque el instalador aún no está firmado */
+.aviso-win{font-weight:600;font-size:15px;line-height:1.45;color:var(--suave);max-width:60ch;margin-top:14px}
+.morado .aviso-win{color:var(--tinta)}
 .sobre-fondo .b{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
 .sobre-fondo .b:hover{background:transparent;color:var(--texto)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
