@@ -41,6 +41,8 @@ h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;le
 .barra .cta:hover{background:#fff;color:var(--negro)}
 @media (max-width:900px){.barra nav a.opt{display:none}}
 @media (max-width:480px){.barra .cta.opt{display:none}.barra nav a{padding:0 8px;font-size:13px}.marca{font-size:27px}}
+/* «Descárgala» es más largo que el antiguo «Pruébala»: con 320 px (estilo Instrumento) y entre 481 y 484 (páginas con menú) se salía hasta 4 px */
+@media (max-width:360px),(min-width:481px) and (max-width:520px){.barra .cta{margin-left:6px;padding:0 10px}}
 
 /* Cambio de idioma: «EN» o «ES» con un globo en la barra y el nombre del idioma en el pie. En las páginas de texto el de la barra solo sale desde 901 px, donde cabe; en el pie está siempre */
 .idioma{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:rgba(255,255,255,.8)}
@@ -57,6 +59,9 @@ h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;le
 .b:hover{background:transparent;color:var(--negro)}
 .b.o{background:transparent;color:var(--tinta);border-color:var(--tinta)}
 .b.o:hover{background:var(--tinta);color:#fff}
+/* El de Google Play es el botón más largo: con la ventana muy estrecha (320 px) parte el texto en dos líneas en vez de salirse.
+   «Google Play» lleva un espacio duro para no quedar partido */
+.b.tienda{white-space:normal;text-align:center;line-height:1.2;padding-block:8px}
 .sobre-fondo .b{background:var(--texto);color:var(--fondo);border-color:var(--texto)}
 .sobre-fondo .b:hover{background:transparent;color:var(--texto)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
