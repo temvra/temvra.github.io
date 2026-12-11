@@ -108,7 +108,10 @@ h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;le
 /* Por dentro: las pantallas con la barra de pestañas de Póster. El rayo cruza la página a la altura del de la app */
 .escaparate{display:grid;gap:30px;margin-top:40px;align-items:center}
 .escaparate>*{min-width:0}
-@media (min-width:900px){.escaparate{grid-template-columns:.9fr 1.3fr;gap:48px}}
+/* Las pestañas se compactan según el ancho de su columna, no el de la ventana: en el móvil (hasta 480 px de ventana, 448 de columna)
+   y en el PC entre 900 y unos 1220 px, donde la columna del texto es estrecha. Con 380 px como mínimo caben siempre en una fila */
+.escaparate>:first-child{container:pestanas/inline-size}
+@media (min-width:900px){.escaparate{grid-template-columns:minmax(380px,.9fr) 1.3fr;gap:48px}}
 .escena{--mw:min(320px,78vw);position:relative;display:grid;justify-items:center;align-items:center;container-type:inline-size}
 .escena figure{grid-area:1/1;position:relative;z-index:1;margin:0;width:100%;display:grid;justify-items:center;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
 .escena figure.on{opacity:1;visibility:visible}
@@ -121,8 +124,9 @@ h3{font-weight:850;font-variation-settings:"wdth" 60;text-transform:uppercase;le
 .pestanas button{min-height:44px;font:850 14px/1 var(--ui);letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.8);background:none;border:0;padding:0 12px;cursor:pointer}
 .pestanas button:hover{color:#fff}
 .pestanas button[aria-selected="true"]{background:#fff;color:var(--negro)}
-@media (max-width:480px){.pestanas{gap:0;padding:4px}.pestanas button{padding:0 7px;font-size:12.5px;letter-spacing:.03em}}
-@media (max-width:370px){.pestanas button{padding:0 5px;font-size:12px;letter-spacing:.02em}}
+@container pestanas (width <= 448px){.pestanas{gap:0;padding:4px}.pestanas button{padding:0 7px;font-size:12.5px;letter-spacing:.03em}}
+/* Más pequeñas aún con columnas de hasta 352 px (ventanas de hasta 384, como los 375 del iPhone SE): con 338 no cabían a 371-373 */
+@container pestanas (width <= 352px){.pestanas button{padding:0 5px;font-size:12px;letter-spacing:.02em}}
 .textos{margin-top:24px;min-height:8.5em}
 .textos p{font-weight:600;font-size:18px;line-height:1.45;color:var(--suave);max-width:40ch;margin-top:8px}
 
