@@ -82,6 +82,19 @@
 :root[data-estilo=metro] .inicio{--sube:calc((var(--tw) - 18px) * 1.0564 + 9px)}
 :root[data-estilo=instrumento] .inicio{--sube:calc((var(--tw) - 18px) * 1.0771 + 9px)}
 :root[data-estilo=riso] .inicio{--sube:calc((var(--tw) - 18px) * .9326 + 9px)}
+/* «Por dentro»: el rayo cruza a la altura de la línea del ahora de cada captura (agenda y PC; el temporizador solo la lleva de lado
+   a lado en Póster), fino y sin brillo como en la app, y en el PC cuenta el borde de la ventana de cada estilo */
+:root[data-estilo] .rayo{height:2px;box-shadow:none}
+:root[data-estilo] .escena figure:first-child .rayo{display:none}
+:root[data-estilo=cristal] .rayo{box-shadow:0 0 14px color-mix(in srgb,var(--ahora) 60%,transparent)}
+:root[data-estilo=papel] .rayo{--f:.4820}:root[data-estilo=papel] .pc .rayo{--f:.5158}
+:root[data-estilo=expresivo] .rayo{--f:.4787}:root[data-estilo=expresivo] .pc .rayo{--f:.5124}
+:root[data-estilo=cristal] .rayo{--f:.5038}:root[data-estilo=cristal] .pc .rayo{--f:.5408}
+:root[data-estilo=metro] .rayo{--f:.4749}:root[data-estilo=metro] .pc .rayo{--f:.5074}
+:root[data-estilo=instrumento] .rayo{--f:.4754}:root[data-estilo=instrumento] .pc .rayo{--f:.5083}
+:root[data-estilo=riso] .rayo{--f:.4727}:root[data-estilo=riso] .pc .rayo{--f:.5049}
+:is(:root[data-estilo=papel],:root[data-estilo=cristal]) .escena figure.pc .rayo{top:calc(1px + var(--f) * (min(100cqw,820px) - 2px) * .6665)}
+:root[data-estilo=expresivo] .escena figure.pc .rayo{top:calc(var(--f) * min(100cqw,820px) * .6665)}
 
 /* ---------- Papel: papel y tinta, títulos en Literata y la regla del tiempo ---------- */
 :root[data-estilo=papel]{color-scheme:dark;--fondo:#1A1916;--sup:#24221E;--sup2:#2C2A25;--texto:#ECE7DC;--suave:#A39D90;--linea:#3A3730;--acento:#ECE7DC;--ahora:#FF5A64;--ahora-t:#FF6E77;--r1:var(--sup);--r2:var(--sup);--tinta:var(--texto);--tema:#1A1916;
@@ -221,6 +234,8 @@
 :root[data-estilo] .pestanas{position:relative;z-index:1}
 :root[data-estilo=metro] .pestanas{border-radius:8px;gap:2px}
 :root[data-estilo=metro] .pestanas button{display:inline-flex;align-items:center;gap:4px;border-radius:5px}
+/* Con el círculo de cada línea, un poco menos de margen: así caben en una fila siempre que quepan en Póster */
+@media (min-width:481px){:root[data-estilo=metro] .pestanas button{padding:0 9px}}
 :root[data-estilo=metro] .pestanas button::before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:var(--l1)}
 :root[data-estilo=metro] .pestanas button:nth-child(2)::before{background:var(--l2)}
 :root[data-estilo=metro] .pestanas button:nth-child(3)::before{background:var(--l3)}
@@ -267,8 +282,11 @@
 :root[data-estilo=instrumento] .lista em{font-size:40px;color:var(--suave)}
 :root[data-estilo=instrumento] .pestanas{padding:5px;gap:5px;border-radius:14px;box-shadow:var(--hundido)}
 :root[data-estilo=instrumento] .pestanas button{border-radius:10px;font-size:12px}
+@media (min-width:481px){:root[data-estilo=instrumento] .pestanas button{padding:0 10px}}
 :root[data-estilo=instrumento] .pestanas button[aria-selected=true]::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;vertical-align:1px;border-radius:50%;background:var(--naranja);box-shadow:0 0 6px var(--naranja)}
-@media (max-width:480px){:root[data-estilo=instrumento] .pestanas button{letter-spacing:.05em;font-size:11.5px}
+/* En el móvil, menos espacio entre letras (por la variable: la regla común de las teclas pesa más) para que quepan en una fila */
+@media (max-width:480px){:root[data-estilo=instrumento] .pestanas{gap:3px}
+:root[data-estilo=instrumento] .pestanas button{--k-ls:.05em;font-size:11.5px}
 :root[data-estilo=instrumento] .pestanas button[aria-selected=true]::before{display:none}
 }
 :root[data-estilo=instrumento] :is(.hechos,.preguntas){border-top:1px solid var(--texto)}

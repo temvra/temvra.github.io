@@ -61,8 +61,9 @@
     partes.forEach(p => io.observe(p));
   }
 
-  /* Siete estilos: al pulsar uno, toda la portada se ve con ese estilo (colores, letras, formas y la pantalla del móvil de arriba,
-     con estilos.css) y un aviso abajo lo dice y deja volver a Póster. No se guarda: en otra página o al volver a entrar, es Póster */
+  /* Siete estilos: al pulsar uno, toda la portada se ve con ese estilo (colores, letras y formas con estilos.css, y las pantallas de
+     la app: la de arriba, las de «Por dentro» y los widgets) y un aviso abajo lo dice y deja volver a Póster. No se guarda: en otra
+     página o al volver a entrar, es Póster */
   const lista = document.querySelector('ul.estilos');
   const aviso = document.querySelector('.aviso-estilo');
   const estado = document.getElementById('estado-estilo');
@@ -72,10 +73,13 @@
     const nombre = {};
     const meta = document.querySelector('meta[name="theme-color"]');
     const temaPoster = meta ? meta.content : '#0B0B0D';
-    const fotos = [...document.querySelectorAll('.tel source[srcset], .tel img')];
-    const tel = document.querySelector('.tel img');
+    const fotos = [...document.querySelectorAll(':is(.tel, .escena, .widgets) :is(source[srcset], img)')];
+    const nombres = [...document.querySelectorAll('[data-nombre-estilo]')];
     const letras = { papel: ['400 1em Literata'], metro: ['800 1em "Adwaita Sans"'], riso: ['400 1em "Duo Temvra"', '700 1em "Duo Temvra"'] };
-    const ruta = (url, e) => url.replace(/movil-circuito(-[a-z]+)?-(claro|oscuro)/, 'movil-circuito' + (e === 'poster' ? '' : '-' + e) + '-$2');
+    // Cada pantalla tiene una imagen por estilo, img/<pantalla>-<estilo>-<claro|oscuro>.webp, y la de Póster va sin el estilo
+    const ruta = (url, e) => url.replace(/(movil-[a-z]+|pc-agenda|widgets(?:-movil)?)(?:-[a-z]+)?-(claro|oscuro)\.webp/,
+      (_, p, m) => p + (e === 'poster' ? '' : '-' + e) + '-' + m + '.webp');
+    const cerca = img => { const r = img.getBoundingClientRect(); return r.width > 0 && r.bottom > -innerHeight && r.top < 2 * innerHeight; };
     const aTiempo = (ps, ms) => Promise.race([Promise.allSettled(ps), new Promise(r => setTimeout(r, ms))]);
     const pintarTema = () => { if (meta) meta.content = getComputedStyle(raiz).getPropertyValue('--tema').trim() || temaPoster; };
     let activo = lista.dataset.activo || 'poster', turno = 0;
@@ -90,9 +94,12 @@
     const poner = async (e, ancla) => {
       if (e === activo || !nombre[e]) return;
       const mio = ++turno;
-      // Antes de cambiar, que estén ya las letras y la pantalla del móvil, para que no se vea a medias
+      // Antes de cambiar, que estén ya las letras, la pantalla de arriba y las que se ven cerca, para que no se vea a medias
       const espera = (letras[e] || []).map(f => document.fonts ? document.fonts.load(f) : null);
-      if (tel) { const pre = new Image(); pre.src = ruta(tel.currentSrc || tel.src, e); espera.push(pre.decode()); }
+      fotos.forEach(f => {
+        if (f.tagName !== 'IMG' || !f.currentSrc || !(f.closest('.tel') || cerca(f))) return;
+        const pre = new Image(); pre.src = ruta(f.currentSrc, e); espera.push(pre.decode());
+      });
       await aTiempo(espera, 1200);
       if (mio !== turno) return;
       const antes = ancla ? ancla.getBoundingClientRect().top : 0;
@@ -104,6 +111,7 @@
           if (f.tagName === 'SOURCE') f.srcset = ruta(f.getAttribute('srcset'), e);
           else { f.src = ruta(f.getAttribute('src'), e); f.alt = f.alt.replace(nombre[activo], nombre[e]); }
         });
+        nombres.forEach(n => { n.textContent = nombre[e]; });
         activo = lista.dataset.activo = e;
         marcar();
         pintarTema();
